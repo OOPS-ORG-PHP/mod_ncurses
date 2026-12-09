@@ -155,7 +155,7 @@ PHP_FUNCTION(ncurses_init)
 
 	if (!NCURSES_G(registered_constants)) {
 		zend_constant c;
-		
+
 		WINDOW **pscr = (WINDOW**)emalloc(sizeof(WINDOW *));
 #if PHP_MAJOR_VERSION >= 7
 		zend_resource *zscr;
@@ -225,7 +225,7 @@ PHP_FUNCTION(ncurses_init)
 		PHP_NCURSES_DEF_CONST(ACS_BOARD);
 		PHP_NCURSES_DEF_CONST(ACS_LANTERN);
 		PHP_NCURSES_DEF_CONST(ACS_BLOCK);
-		
+
 #if PHP_MAJOR_VERSION < 7
 		FREE_ZVAL(zscr);
 #endif
@@ -272,7 +272,7 @@ PHP_FUNCTION(ncurses_newpad)
 		return;
 	}
 	IS_NCURSES_INITIALIZED();
-	
+
 	pwin = (WINDOW **)emalloc(sizeof(WINDOW *));
 	*pwin = newpad(rows,cols);
 
@@ -334,7 +334,7 @@ PHP_FUNCTION(ncurses_pnoutrefresh)
 PHP_FUNCTION(ncurses_newwin)
 {
 	zend_long rows,cols,y,x;
-	WINDOW **pwin; 
+	WINDOW **pwin;
 
 	if (zend_parse_parameters(ZEND_NUM_ARGS() TSRMLS_CC, "llll", &rows, &cols, &y, &x) == FAILURE) {
 		return;
@@ -955,11 +955,11 @@ PHP_FUNCTION(ncurses_delay_output)
 PHP_FUNCTION(ncurses_echochar)
 {
 	zend_long intarg;
-	
+
 	if (zend_parse_parameters(ZEND_NUM_ARGS() TSRMLS_CC, "l", &intarg) == FAILURE) {
 		return;
 	}
-	IS_NCURSES_INITIALIZED();	
+	IS_NCURSES_INITIALIZED();
 	RETURN_LONG(echochar(intarg));
 }
 /* }}} */
@@ -969,7 +969,7 @@ PHP_FUNCTION(ncurses_echochar)
 PHP_FUNCTION(ncurses_halfdelay)
 {
 	zend_long intarg;
-	
+
 	if (zend_parse_parameters(ZEND_NUM_ARGS() TSRMLS_CC, "l", &intarg) == FAILURE) {
 		return;
 	}
@@ -983,11 +983,11 @@ PHP_FUNCTION(ncurses_halfdelay)
 PHP_FUNCTION(ncurses_has_key)
 {
 	zend_long intarg;
-	
+
 	if (zend_parse_parameters(ZEND_NUM_ARGS() TSRMLS_CC, "l", &intarg) == FAILURE) {
 		return;
 	}
-	IS_NCURSES_INITIALIZED();	
+	IS_NCURSES_INITIALIZED();
 	RETURN_LONG(has_key(intarg));
 }
 /* }}} */
@@ -997,11 +997,11 @@ PHP_FUNCTION(ncurses_has_key)
 PHP_FUNCTION(ncurses_insch)
 {
 	zend_long intarg;
-	
+
 	if (zend_parse_parameters(ZEND_NUM_ARGS() TSRMLS_CC, "l", &intarg) == FAILURE) {
 		return;
 	}
-	IS_NCURSES_INITIALIZED();	
+	IS_NCURSES_INITIALIZED();
 	RETURN_LONG(insch(intarg));
 }
 /* }}} */
@@ -1011,11 +1011,11 @@ PHP_FUNCTION(ncurses_insch)
 PHP_FUNCTION(ncurses_insdelln)
 {
 	zend_long intarg;
-	
+
 	if (zend_parse_parameters(ZEND_NUM_ARGS() TSRMLS_CC, "l", &intarg) == FAILURE) {
 		return;
 	}
-	IS_NCURSES_INITIALIZED();	
+	IS_NCURSES_INITIALIZED();
 	RETURN_LONG(insdelln(intarg));
 }
 /* }}} */
@@ -1039,11 +1039,11 @@ PHP_FUNCTION(ncurses_mouseinterval)
 PHP_FUNCTION(ncurses_napms)
 {
 	zend_long intarg;
-	
+
 	if (zend_parse_parameters(ZEND_NUM_ARGS() TSRMLS_CC, "l", &intarg) == FAILURE) {
 		return;
 	}
-	IS_NCURSES_INITIALIZED();	
+	IS_NCURSES_INITIALIZED();
 	RETURN_LONG(napms(intarg));
 }
 /* }}} */
@@ -1053,11 +1053,11 @@ PHP_FUNCTION(ncurses_napms)
 PHP_FUNCTION(ncurses_scrl)
 {
 	zend_long intarg;
-	
+
 	if (zend_parse_parameters(ZEND_NUM_ARGS() TSRMLS_CC, "l", &intarg) == FAILURE) {
 		return;
 	}
-	IS_NCURSES_INITIALIZED();	
+	IS_NCURSES_INITIALIZED();
 	RETURN_LONG(scrl(intarg));
 }
 /* }}} */
@@ -1067,11 +1067,11 @@ PHP_FUNCTION(ncurses_scrl)
 PHP_FUNCTION(ncurses_slk_attroff)
 {
 	zend_long intarg;
-	
+
 	if (zend_parse_parameters(ZEND_NUM_ARGS() TSRMLS_CC, "l", &intarg) == FAILURE) {
 		return;
 	}
-	IS_NCURSES_INITIALIZED();	
+	IS_NCURSES_INITIALIZED();
 	RETURN_LONG(slk_attroff(intarg));
 }
 /* }}} */
@@ -1167,7 +1167,7 @@ PHP_FUNCTION(ncurses_ungetch)
 PHP_FUNCTION(ncurses_vidattr)
 {
 	zend_long intarg;
-	
+
 	if (zend_parse_parameters(ZEND_NUM_ARGS() TSRMLS_CC, "l", &intarg) == FAILURE) {
 		return;
 	}
@@ -1182,7 +1182,7 @@ PHP_FUNCTION(ncurses_vidattr)
 PHP_FUNCTION(ncurses_use_extended_names)
 {
 	zend_long intarg;
-	
+
 	if (zend_parse_parameters(ZEND_NUM_ARGS() TSRMLS_CC, "l", &intarg) == FAILURE) {
 		return;
 	}
@@ -1190,14 +1190,14 @@ PHP_FUNCTION(ncurses_use_extended_names)
 	RETURN_LONG(use_extended_names(intarg));
 }
 /* }}} */
-#endif  
+#endif
 
 /* {{{ proto void ncurses_bkgdset(int attrchar)
    Controls screen background */
 PHP_FUNCTION(ncurses_bkgdset)
 {
 	zend_long intarg;
-	
+
 	if (zend_parse_parameters(ZEND_NUM_ARGS() TSRMLS_CC, "l", &intarg) == FAILURE) {
 		return;
 	}
@@ -1256,7 +1256,7 @@ PHP_FUNCTION(ncurses_qiflush)
 PHP_FUNCTION(ncurses_timeout)
 {
 	zend_long intarg;
-	
+
 	if (zend_parse_parameters(ZEND_NUM_ARGS() TSRMLS_CC, "l", &intarg) == FAILURE) {
 		return;
 	}
@@ -1396,11 +1396,11 @@ PHP_FUNCTION(ncurses_scr_set)
 PHP_FUNCTION(ncurses_mvaddch)
 {
 	zend_long y,x,c;
-	
+
 	if (zend_parse_parameters(ZEND_NUM_ARGS() TSRMLS_CC, "lll", &y, &x, &c) == FAILURE) {
 	        return;
 	}
-	IS_NCURSES_INITIALIZED();	
+	IS_NCURSES_INITIALIZED();
 	RETURN_LONG(mvaddch(y,x,c));
 }
 /* }}} */
@@ -1420,7 +1420,7 @@ PHP_FUNCTION(ncurses_mvaddchnstr)
 	if (zend_parse_parameters(ZEND_NUM_ARGS() TSRMLS_CC, "llsl", &y, &x, &str, &str_len, &n) == FAILURE) {
 	        return;
 	}
-	IS_NCURSES_INITIALIZED();	
+	IS_NCURSES_INITIALIZED();
 	RETURN_LONG(mvaddchnstr(y,x,(chtype *)str,n));
 }
 /* }}} */
@@ -1440,7 +1440,7 @@ PHP_FUNCTION(ncurses_addchnstr)
 	if (zend_parse_parameters(ZEND_NUM_ARGS() TSRMLS_CC, "sl", &str, &str_len, &n) == FAILURE) {
 	        return;
 	}
-	IS_NCURSES_INITIALIZED();	
+	IS_NCURSES_INITIALIZED();
 	RETURN_LONG(addchnstr((chtype *)str,n));
 }
 /* }}} */
@@ -1460,7 +1460,7 @@ PHP_FUNCTION(ncurses_mvaddchstr)
 	if (zend_parse_parameters(ZEND_NUM_ARGS() TSRMLS_CC, "lls", &y, &x, &str, &str_len) == FAILURE) {
 	        return;
 	}
-	IS_NCURSES_INITIALIZED();	
+	IS_NCURSES_INITIALIZED();
 	RETURN_LONG(mvaddchstr(y,x,(chtype *)str));
 }
 /* }}} */
@@ -1479,7 +1479,7 @@ PHP_FUNCTION(ncurses_addchstr)
 	if (zend_parse_parameters(ZEND_NUM_ARGS() TSRMLS_CC, "s", &str, &str_len) == FAILURE) {
 		return;
 	}
-	IS_NCURSES_INITIALIZED();	
+	IS_NCURSES_INITIALIZED();
 	RETURN_LONG(addchstr((chtype *)str));
 }
 /* }}} */
@@ -1499,7 +1499,7 @@ PHP_FUNCTION(ncurses_mvaddnstr)
 	if (zend_parse_parameters(ZEND_NUM_ARGS() TSRMLS_CC, "llsl", &y, &x, &str, &str_len, &n) == FAILURE) {
 	        return;
 	}
-	IS_NCURSES_INITIALIZED();	
+	IS_NCURSES_INITIALIZED();
 	RETURN_LONG(mvaddnstr(y,x,str,n));
 }
 /* }}} */
@@ -1519,7 +1519,7 @@ PHP_FUNCTION(ncurses_addnstr)
 	if (zend_parse_parameters(ZEND_NUM_ARGS() TSRMLS_CC, "sl", &str, &str_len, &n) == FAILURE) {
 	        return;
 	}
-	IS_NCURSES_INITIALIZED();	
+	IS_NCURSES_INITIALIZED();
 	RETURN_LONG(addnstr(str,n));
 }
 /* }}} */
@@ -1553,7 +1553,7 @@ PHP_FUNCTION(ncurses_mvdelch)
 	if (zend_parse_parameters(ZEND_NUM_ARGS() TSRMLS_CC, "ll", &y, &x) == FAILURE) {
 	        return;
 	}
-	IS_NCURSES_INITIALIZED();	
+	IS_NCURSES_INITIALIZED();
 	RETURN_LONG(mvdelch(y,x));
 }
 /* }}} */
@@ -1568,7 +1568,7 @@ PHP_FUNCTION(ncurses_mvgetch)
 	if (zend_parse_parameters(ZEND_NUM_ARGS() TSRMLS_CC, "ll", &y, &x) == FAILURE) {
 	        return;
 	}
-	IS_NCURSES_INITIALIZED();	
+	IS_NCURSES_INITIALIZED();
 	RETURN_LONG(mvgetch(y,x));
 }
 /* }}} */
@@ -1662,7 +1662,7 @@ PHP_FUNCTION(ncurses_mvvline)
 	if (zend_parse_parameters(ZEND_NUM_ARGS() TSRMLS_CC, "llll", &i1, &i2, &i3, &i4) == FAILURE) {
 	        return;
 	}
-	IS_NCURSES_INITIALIZED();	
+	IS_NCURSES_INITIALIZED();
 	RETURN_LONG(mvvline(i1,i2,i3,i4));
 }
 /* }}} */
@@ -1676,7 +1676,7 @@ PHP_FUNCTION(ncurses_mvcur)
 	if (zend_parse_parameters(ZEND_NUM_ARGS() TSRMLS_CC, "llll", &i1, &i2, &i3, &i4) == FAILURE) {
 	        return;
 	}
-	IS_NCURSES_INITIALIZED();	
+	IS_NCURSES_INITIALIZED();
 	RETURN_LONG(mvcur(i1,i2,i3,i4));
 }
 /* }}} */
@@ -1690,7 +1690,7 @@ PHP_FUNCTION(ncurses_init_color)
 	if (zend_parse_parameters(ZEND_NUM_ARGS() TSRMLS_CC, "llll", &i1, &i2, &i3, &i4) == FAILURE) {
 	        return;
 	}
-	IS_NCURSES_INITIALIZED();	
+	IS_NCURSES_INITIALIZED();
 	RETURN_LONG(init_color(i1,i2,i3,i4));
 }
 /* }}} */
@@ -1713,7 +1713,7 @@ PHP_FUNCTION(ncurses_color_content)
 		return;
 	}
 	IS_NCURSES_INITIALIZED();
-	
+
 	retval = color_content(c, &rv, &gv, &bv);
 
 	ZVAL_LONG(r, rv);
@@ -1763,7 +1763,7 @@ PHP_FUNCTION(ncurses_border)
 	if (zend_parse_parameters(ZEND_NUM_ARGS() TSRMLS_CC, "llllllll", &i1, &i2, &i3, &i4, &i5, &i6, &i7, &i8) == FAILURE) {
 	        return;
 	}
-	IS_NCURSES_INITIALIZED();	
+	IS_NCURSES_INITIALIZED();
 	RETURN_LONG(border(i1,i2,i3,i4,i5,i6,i7,i8));
 }
 /* }}} */
@@ -1781,7 +1781,7 @@ PHP_FUNCTION(ncurses_wborder)
 	}
 
 	FETCH_WINRES(win, &handle);
-	
+
 	RETURN_LONG(wborder(*win,i1,i2,i3,i4,i5,i6,i7,i8));
 }
 /* }}} */
@@ -1800,7 +1800,7 @@ PHP_FUNCTION(ncurses_assume_default_colors)
 	RETURN_LONG(assume_default_colors(i1,i2));
 }
 /* }}} */
-#endif  
+#endif
 
 #ifdef HAVE_NCURSES_DEFINE_KEY
 /* {{{ proto int ncurses_define_key(string definition, int keycode)
@@ -1818,7 +1818,7 @@ PHP_FUNCTION(ncurses_define_key)
 	if (zend_parse_parameters(ZEND_NUM_ARGS() TSRMLS_CC, "sl", &str, &str_len, &n) == FAILURE) {
 	        return;
 	}
-	IS_NCURSES_INITIALIZED();	
+	IS_NCURSES_INITIALIZED();
 	RETURN_LONG(define_key(str,n));
 }
 /* }}} */
@@ -1833,7 +1833,7 @@ PHP_FUNCTION(ncurses_hline)
 	if (zend_parse_parameters(ZEND_NUM_ARGS() TSRMLS_CC, "ll", &i1, &i2) == FAILURE) {
 	        return;
 	}
-	IS_NCURSES_INITIALIZED();	
+	IS_NCURSES_INITIALIZED();
 	RETURN_LONG(hline(i1,i2));
 }
 /* }}} */
@@ -1865,7 +1865,7 @@ PHP_FUNCTION(ncurses_whline)
 	}
 
 	FETCH_WINRES(win, &handle);
-	
+
 	RETURN_LONG(whline(*win,i1,i2));
 }
 /* }}} */
@@ -1896,7 +1896,7 @@ PHP_FUNCTION(ncurses_keyok)
 	if (zend_parse_parameters(ZEND_NUM_ARGS() TSRMLS_CC, "ll", &i, &b) == FAILURE) {
 	        return;
 	}
-	IS_NCURSES_INITIALIZED();	
+	IS_NCURSES_INITIALIZED();
 	RETURN_LONG(hline(i,b));
 }
 /* }}} */
@@ -1918,7 +1918,7 @@ PHP_FUNCTION(ncurses_mvwaddstr)
 	if (zend_parse_parameters(ZEND_NUM_ARGS() TSRMLS_CC, "rlls", &handle, &y, &x, &text, &text_len) == FAILURE) {
 		return;
 	}
-	
+
 	FETCH_WINRES(w, &handle);
 
 	RETURN_LONG(mvwaddstr(*w,y,x,text));
@@ -1949,12 +1949,12 @@ PHP_FUNCTION(ncurses_wscrl)
 	zval *handle;
 	zend_long intarg;
 	WINDOW **w;
-	
+
 	if (zend_parse_parameters(ZEND_NUM_ARGS() TSRMLS_CC, "rl", &handle, &intarg) == FAILURE) {
 		return;
 	}
 
-	IS_NCURSES_INITIALIZED();	
+	IS_NCURSES_INITIALIZED();
 
 	FETCH_WINRES(w, &handle);
 
@@ -1969,12 +1969,12 @@ PHP_FUNCTION(ncurses_wsetscrreg)
 	zval *handle;
 	zend_long top, bot;
 	WINDOW **w;
-	
+
 	if (zend_parse_parameters(ZEND_NUM_ARGS() TSRMLS_CC, "rll", &handle, &top, &bot) == FAILURE) {
 		return;
 	}
 
-	IS_NCURSES_INITIALIZED();	
+	IS_NCURSES_INITIALIZED();
 
 	FETCH_WINRES(w, &handle);
 
@@ -1989,12 +1989,12 @@ PHP_FUNCTION(ncurses_scrollok)
 	zval *handle;
 	zend_bool bf;
 	WINDOW **w;
-	
+
 	if (zend_parse_parameters(ZEND_NUM_ARGS() TSRMLS_CC, "rb", &handle, &bf) == FAILURE) {
 		return;
 	}
 
-	IS_NCURSES_INITIALIZED();	
+	IS_NCURSES_INITIALIZED();
 
 	FETCH_WINRES(w, &handle);
 
@@ -2007,7 +2007,7 @@ PHP_FUNCTION(ncurses_scrollok)
 PHP_FUNCTION(ncurses_termname)
 {
 	char temp[15];
-	
+
 	IS_NCURSES_INITIALIZED();
 
 	strlcpy(temp, termname(), sizeof(temp));
@@ -2084,7 +2084,11 @@ PHP_FUNCTION(ncurses_getmouse)
 	}
 	IS_NCURSES_INITIALIZED();
 
+#if PHP_VERSION_ID >= 80600
+	zval_ptr_dtor_nogc(arg);
+#else
 	zval_dtor(arg);
+#endif
 	array_init(arg);
 
 	retval = getmouse(&mevent);
@@ -2366,7 +2370,7 @@ PHP_FUNCTION(ncurses_wclear)
 
 	if (zend_parse_parameters(ZEND_NUM_ARGS() TSRMLS_CC, "r", &handle) == FAILURE) {
 		return;
-	}	
+	}
 
 	FETCH_WINRES(win, &handle);
 
@@ -2584,7 +2588,7 @@ PHP_FUNCTION(ncurses_hide_panel)
 	if (zend_parse_parameters(ZEND_NUM_ARGS() TSRMLS_CC, "r", &handle) == FAILURE) {
 		return;
 	}
-	
+
 	FETCH_PANEL(panel, &handle);
 
 	RETURN_LONG(hide_panel(*panel));
