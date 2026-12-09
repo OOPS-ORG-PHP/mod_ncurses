@@ -2084,7 +2084,11 @@ PHP_FUNCTION(ncurses_getmouse)
 	}
 	IS_NCURSES_INITIALIZED();
 
+#if PHP_VERSION_ID >= 80600
+	zval_ptr_dtor_nogc(arg);
+#else
 	zval_dtor(arg);
+#endif
 	array_init(arg);
 
 	retval = getmouse(&mevent);
